@@ -25,7 +25,7 @@ Never send:
 ### Ubuntu / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/musaceylan/tailscale-customer-setup/main/install-tailscale.sh -o install-tailscale.sh
+curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
 chmod +x install-tailscale.sh
 ./install-tailscale.sh
 ```
@@ -35,7 +35,7 @@ chmod +x install-tailscale.sh
 The script uses Homebrew if available. If Homebrew is not installed, install Tailscale manually from the official download page, then rerun the script.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/musaceylan/tailscale-customer-setup/main/install-tailscale.sh -o install-tailscale.sh
+curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
 chmod +x install-tailscale.sh
 ./install-tailscale.sh
 ```
@@ -45,7 +45,7 @@ chmod +x install-tailscale.sh
 Run this from Git Bash, MSYS2, or a similar Bash shell. The script uses `winget` first and Chocolatey as a fallback.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/musaceylan/tailscale-customer-setup/main/install-tailscale.sh -o install-tailscale.sh
+curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
 bash install-tailscale.sh
 ```
 
