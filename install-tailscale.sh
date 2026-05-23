@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="Tailscale Customer Setup"
+APP_NAME="Colony Initial Setup"
 DEFAULT_HOSTNAME_PREFIX="customer-device"
 
 info() {
@@ -98,7 +98,7 @@ macos_tailscale_exe() {
 }
 
 install_linux() {
-  info "Installing Tailscale on Linux using the official installer"
+  info "Step 1/4: Installing Tailscale on Linux"
   if ! have curl; then
     if have apt-get; then
       run_sudo apt-get update
@@ -109,20 +109,20 @@ install_linux() {
   fi
 
   curl -fsSL https://tailscale.com/install.sh | sh
-  ok "Tailscale installed"
+  ok "Tailscale is installed"
 }
 
 install_macos() {
   if have tailscale; then
-    ok "Tailscale CLI already available"
+    ok "Tailscale is already installed"
     return
   fi
 
   if have brew; then
-    info "Installing Tailscale on macOS with Homebrew Cask"
+    info "Step 1/4: Installing Tailscale on macOS"
     brew install --cask tailscale
     open -a Tailscale || true
-    ok "Tailscale app installed"
+    ok "Tailscale app is installed"
     return
   fi
 
@@ -133,15 +133,15 @@ install_macos() {
 
 install_windows() {
   if windows_tailscale_exe >/dev/null 2>&1; then
-    ok "Tailscale already installed"
+    ok "Tailscale is already installed"
     return
   fi
 
   if command -v winget.exe >/dev/null 2>&1; then
-    info "Installing Tailscale on Windows with winget"
+    info "Step 1/4: Installing Tailscale on Windows"
     winget.exe install --id Tailscale.Tailscale --source winget --accept-package-agreements --accept-source-agreements
   elif command -v choco.exe >/dev/null 2>&1; then
-    info "Installing Tailscale on Windows with Chocolatey"
+    info "Step 1/4: Installing Tailscale on Windows"
     choco.exe install tailscale -y
   else
     warn "winget/choco was not found."
@@ -149,7 +149,7 @@ install_windows() {
     fail "Tailscale is not installed."
   fi
 
-  ok "Tailscale installed"
+  ok "Tailscale is installed"
 }
 
 tailscale_cmd() {
@@ -167,6 +167,7 @@ tailscale_cmd() {
 }
 
 start_tailscale_service() {
+  info "Step 2/4: Starting Tailscale"
   case "$(detect_os)" in
     linux)
       if have systemctl; then
@@ -195,11 +196,11 @@ login_tailscale() {
   fi
 
   if [[ -n "${TAILSCALE_AUTHKEY:-}" ]]; then
-    info "Using TAILSCALE_AUTHKEY from the environment for non-interactive login"
+    info "Step 3/4: Signing in with the provided auth key"
     up_args+=(--authkey "$TAILSCALE_AUTHKEY")
   else
-    info "Starting interactive Tailscale login"
-    info "A browser window may open. If a login URL appears in the terminal, open it and sign in."
+    info "Step 3/4: Starting Tailscale sign-in"
+    info "A browser may open. If you see a login link in this terminal, open it and sign in."
   fi
 
   "$ts" "${up_args[@]}"
@@ -213,13 +214,13 @@ print_summary() {
   status="$("$ts" status --self 2>/dev/null || "$ts" status 2>/dev/null || true)"
 
   printf '\n'
-  ok "Setup summary"
+  ok "Step 4/4: Setup summary"
   printf 'Device name: %s\n' "$(device_name)"
   printf 'Tailscale IPv4: %s\n' "${ip4:-not available yet}"
   printf '\nStatus:\n%s\n' "${status:-status not available yet}"
   cat <<'MESSAGE'
 
-Send your support contact this information only:
+Please send your support contact this information only:
 - Device name
 - Tailscale IPv4 address
 - Screenshot or text of the status above

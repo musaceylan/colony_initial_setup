@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Colony Initial Setup overview</title>
+  <desc id="desc">A customer computer connects through Tailscale to the secure support network and sends back only device name and Tailscale IP.</desc>
+  <rect width="1200" height="520" rx="28" fill="#f8fafc"/>
+  <rect x="36" y="36" width="1128" height="448" rx="24" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="80" y="96" fill="#18181b" font-family="Arial, sans-serif" font-size="34" font-weight="700">Colony Initial Setup</text>
+  <text x="80" y="132" fill="#52525b" font-family="Arial, sans-serif" font-size="18">Install Tailscale, sign in, and send support the safe connection details.</text>
+
+  <rect x="86" y="194" width="270" height="180" rx="18" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <rect x="132" y="238" width="178" height="102" rx="10" fill="#18181b"/>
+  <rect x="150" y="256" width="142" height="66" rx="6" fill="#27272a"/>
+  <rect x="184" y="350" width="74" height="10" rx="5" fill="#71717a"/>
+  <text x="146" y="414" fill="#18181b" font-family="Arial, sans-serif" font-size="20" font-weight="700">Your computer</text>
+  <text x="132" y="444" fill="#52525b" font-family="Arial, sans-serif" font-size="15">Windows, macOS, or Ubuntu</text>
+
+  <path d="M386 284h150" stroke="#71717a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M520 265l28 19-28 19" fill="none" stroke="#71717a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="572" y="194" width="270" height="180" rx="18" fill="#ecfeff" stroke="#67e8f9"/>
+  <circle cx="707" cy="265" r="48" fill="#0891b2"/>
+  <path d="M686 264l16 16 34-40" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="632" y="414" fill="#164e63" font-family="Arial, sans-serif" font-size="20" font-weight="700">Tailscale login</text>
+  <text x="632" y="444" fill="#0e7490" font-family="Arial, sans-serif" font-size="15">Secure network connection</text>
+
+  <path d="M872 284h150" stroke="#71717a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1006 265l28 19-28 19" fill="none" stroke="#71717a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="880" y="194" width="234" height="180" rx="18" fill="#f0fdf4" stroke="#86efac"/>
+  <rect x="925" y="238" width="144" height="96" rx="12" fill="#16a34a"/>
+  <text x="955" y="278" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Send</text>
+  <text x="936" y="306" fill="#dcfce7" font-family="Arial, sans-serif" font-size="14">name + IP only</text>
+  <text x="918" y="414" fill="#14532d" font-family="Arial, sans-serif" font-size="20" font-weight="700">Support details</text>
+  <text x="918" y="444" fill="#15803d" font-family="Arial, sans-serif" font-size="15">No passwords or keys</text>
+</svg>

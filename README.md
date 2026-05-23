@@ -1,28 +1,29 @@
-# Tailscale Customer Setup
+# Colony Initial Setup
 
-One safe installer script for customers on Ubuntu/Linux, macOS, or Windows with Git Bash.
+Use this page to connect your computer to our secure support network with Tailscale.
 
-The script installs Tailscale, starts login, and prints the non-secret connection details a customer can send back to support.
+The setup takes about 3-5 minutes. You will sign in to Tailscale in your browser, then send us your device name and Tailscale IP address.
 
-## What Customers Send Back
+![Colony Initial Setup overview](assets/setup-overview.svg)
 
-Send only:
+## Before You Start
 
-- device name
-- Tailscale IPv4 address
-- status output or screenshot
+You need:
 
-Never send:
+- your computer
+- internet access
+- permission to install apps
+- your Tailscale login method, if we gave you one
 
-- Tailscale password
-- auth keys
-- browser cookies
-- SSH keys
-- recovery codes
+You do **not** need to share your computer password with us.
 
-## Quick Start
+## Step 1: Pick Your Computer
+
+![Three setup steps](assets/setup-steps.svg)
 
 ### Ubuntu / Linux
+
+Open Terminal and run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
@@ -32,7 +33,7 @@ chmod +x install-tailscale.sh
 
 ### macOS
 
-The script uses Homebrew if available. If Homebrew is not installed, install Tailscale manually from the official download page, then rerun the script.
+Open Terminal and run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
@@ -40,16 +41,121 @@ chmod +x install-tailscale.sh
 ./install-tailscale.sh
 ```
 
+If macOS asks for permission to install or open Tailscale, allow it.
+
 ### Windows
 
-Run this from Git Bash, MSYS2, or a similar Bash shell. The script uses `winget` first and Chocolatey as a fallback.
+Open **Git Bash** and run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/musaceylan/colony_initial_setup/main/install-tailscale.sh -o install-tailscale.sh
 bash install-tailscale.sh
 ```
 
-## Optional Environment Variables
+If you do not have Git Bash, install Tailscale manually from:
+
+```text
+https://tailscale.com/download/windows
+```
+
+Then open Tailscale and sign in.
+
+## Step 2: Sign In
+
+The script may open a browser window.
+
+If the terminal shows a login link:
+
+1. Copy the link.
+2. Open it in your browser.
+3. Sign in to Tailscale.
+4. Return to the terminal.
+
+## Step 3: Send Us These Details
+
+At the end, the script prints a setup summary.
+
+![What to send and what not to send](assets/share-safely.svg)
+
+Send us only:
+
+- `Device name`
+- `Tailscale IPv4`
+- the `Status` text or a screenshot of the summary
+
+Example:
+
+```text
+Device name: customer-laptop
+Tailscale IPv4: 100.64.12.34
+```
+
+## Do Not Send
+
+Never send:
+
+- your computer password
+- your Tailscale password
+- auth keys
+- browser cookies
+- SSH keys
+- recovery codes
+
+## What This Script Does
+
+The script:
+
+1. Detects your operating system.
+2. Installs Tailscale.
+3. Opens or starts Tailscale.
+4. Starts the Tailscale login.
+5. Shows your device name and Tailscale IP address.
+
+The script does not:
+
+- collect passwords
+- enable SSH
+- expose Docker
+- send your private files anywhere
+- give us access unless you sign in to the correct Tailscale network
+
+## Troubleshooting
+
+### The browser did not open
+
+Run:
+
+```bash
+tailscale up
+```
+
+If it prints a login URL, open that URL in your browser.
+
+### macOS says Tailscale is not available
+
+Open the Tailscale app from Applications and sign in.
+
+If the app is not installed, download it from:
+
+```text
+https://tailscale.com/download/mac
+```
+
+### Windows cannot run the script
+
+Install Tailscale manually:
+
+```text
+https://tailscale.com/download/windows
+```
+
+Then open Tailscale and sign in.
+
+### Ubuntu asks for a password
+
+That is your own computer asking for permission to install software. We do not need that password.
+
+## Advanced Options
 
 Set a custom device name:
 
@@ -63,7 +169,7 @@ Accept advertised routes:
 TAILSCALE_ACCEPT_ROUTES=1 ./install-tailscale.sh
 ```
 
-Use a Tailscale auth key for non-interactive setup:
+Use a Tailscale auth key for unattended setup:
 
 ```bash
 read -rsp "Tailscale auth key: " TAILSCALE_AUTHKEY
@@ -72,32 +178,4 @@ export TAILSCALE_AUTHKEY
 unset TAILSCALE_AUTHKEY
 ```
 
-Do not paste auth keys into chat, commit them to Git, or leave them in shell history. Prefer interactive login unless you explicitly need unattended setup.
-
-## How It Works
-
-1. Detects the operating system.
-2. Installs Tailscale using the platform package manager or official installer.
-3. Starts the Tailscale service/app.
-4. Runs `tailscale up`.
-5. Prints device name, Tailscale IP, and status.
-
-The script does not collect passwords, does not send data to a third-party service, and does not configure SSH by default.
-
-## Troubleshooting
-
-If login does not open automatically, rerun:
-
-```bash
-tailscale up
-```
-
-On Windows, open the Tailscale app once and sign in if the terminal cannot start login.
-
-On macOS, open the Tailscale app from Applications and sign in if the CLI is unavailable.
-
-On Ubuntu, check the service:
-
-```bash
-sudo systemctl status tailscaled
-```
+Only use auth keys if support explicitly asked you to. Do not paste auth keys into chat or email.
